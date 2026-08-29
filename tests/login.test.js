@@ -9,3 +9,8 @@ test('valid credentials succeed', () => {
 test('invalid credentials fail', () => {
   assert.equal(login('alice', 'wrong').ok, false);
 });
+
+test('admin action returns success (tests do not cover auth)', () => {
+  const { adminAction } = require('../src/login.js');
+  assert.equal(adminAction({}).deleted, true);
+});
